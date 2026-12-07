@@ -1,0 +1,119 @@
+{
+  "info": {
+    "name": "MediCare Hospital Management API",
+    "_postman_id": "medicare-api-v1",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    { "key": "baseUrl", "value": "http://localhost:8080/api" },
+    { "key": "token", "value": "" }
+  ],
+  "item": [
+    {
+      "name": "Auth - Login",
+      "request": {
+        "method": "POST",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "url": "{{baseUrl}}/auth/login",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"email\": \"patient@medicare.com\",\n  \"password\": \"Patient@123\"\n}"
+        }
+      }
+    },
+    {
+      "name": "Auth - Register Patient",
+      "request": {
+        "method": "POST",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "url": "{{baseUrl}}/auth/register",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"fullName\": \"Neha Gupta\",\n  \"email\": \"neha@example.com\",\n  \"password\": \"Secret@123\",\n  \"phone\": \"+91-9876543210\",\n  \"gender\": \"Female\",\n  \"bloodGroup\": \"B+\"\n}"
+        }
+      }
+    },
+    {
+      "name": "Doctors - Search",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/doctors?page=0&size=10"
+      }
+    },
+    {
+      "name": "Doctors - Available Slots",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/doctors/1/slots?date=2026-12-10"
+      }
+    },
+    {
+      "name": "Appointments - Book",
+      "request": {
+        "method": "POST",
+        "header": [
+          { "key": "Content-Type", "value": "application/json" },
+          { "key": "Authorization", "value": "Bearer {{token}}" }
+        ],
+        "url": "{{baseUrl}}/appointments",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"doctorId\": 1,\n  \"appointmentDate\": \"2026-12-10\",\n  \"appointmentTime\": \"10:30:00\",\n  \"reason\": \"Routine cardiac consultation\"\n}"
+        }
+      }
+    },
+    {
+      "name": "Prescriptions - Create (Doctor)",
+      "request": {
+        "method": "POST",
+        "header": [
+          { "key": "Content-Type", "value": "application/json" },
+          { "key": "Authorization", "value": "Bearer {{token}}" }
+        ],
+        "url": "{{baseUrl}}/prescriptions",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"appointmentId\": 1,\n  \"diagnosis\": \"Mild seasonal allergy\",\n  \"clinicalNotes\": \"Stay hydrated\",\n  \"medicines\": [\n    {\n      \"medicineName\": \"Cetirizine 10mg\",\n      \"dosage\": \"1 tablet\",\n      \"frequency\": \"Once at night\",\n      \"durationDays\": 5,\n      \"instructions\": \"After dinner\"\n    }\n  ]\n}"
+        }
+      }
+    },
+    {
+      "name": "Billing - Generate Bill",
+      "request": {
+        "method": "POST",
+        "header": [
+          { "key": "Content-Type", "value": "application/json" },
+          { "key": "Authorization", "value": "Bearer {{token}}" }
+        ],
+        "url": "{{baseUrl}}/bills",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"appointmentId\": 1,\n  \"medicineCharges\": 250,\n  \"labCharges\": 300,\n  \"discountAmount\": 50,\n  \"taxPercent\": 5\n}"
+        }
+      }
+    },
+    {
+      "name": "Billing - Record Payment",
+      "request": {
+        "method": "POST",
+        "header": [
+          { "key": "Content-Type", "value": "application/json" },
+          { "key": "Authorization", "value": "Bearer {{token}}" }
+        ],
+        "url": "{{baseUrl}}/bills/1/payments",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"amount\": 500,\n  \"paymentMethod\": \"UPI\",\n  \"notes\": \"Paid online\"\n}"
+        }
+      }
+    },
+    {
+      "name": "Admin - Dashboard Stats",
+      "request": {
+        "method": "GET",
+        "header": [{ "key": "Authorization", "value": "Bearer {{token}}" }],
+        "url": "{{baseUrl}}/admin/stats"
+      }
+    }
+  ]
+}
