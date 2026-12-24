@@ -1,0 +1,58 @@
+databases:
+  - name: medicare-db
+    databaseName: medicare_db
+    user: medicare
+    plan: free
+    postgresMajorVersion: "16"
+
+services:
+  - type: web
+    name: medicare-backend
+    runtime: docker
+    rootDir: backend
+    plan: free
+    healthCheckPath: /api/health
+    envVars:
+      - key: SPRING_PROFILES_ACTIVE
+        value: render
+      - key: DB_HOST
+        fromDatabase:
+          name: medicare-db
+          property: host
+      - key: DB_PORT
+        fromDatabase:
+          name: medicare-db
+          property: port
+      - key: DB_NAME
+        fromDatabase:
+          name: medicare-db
+          property: database
+      - key: DB_USERNAME
+        fromDatabase:
+          name: medicare-db
+          property: user
+      - key: DB_PASSWORD
+        fromDatabase:
+          name: medicare-db
+          property: password
+      - key: JWT_SECRET
+        generateValue: true
+      - key: CORS_ORIGINS
+        value: https://*.onrender.com,http://localhost:*
+
+  - type: web
+    name: medicare-frontend
+    runtime: static
+    rootDir: frontend
+    buildCommand: npm install && VITE_API_BASE_URL="https://$VITE_API_HOST/api" npm run build
+    staticPublishPath: dist
+    envVars:
+      - key: VITE_API_HOST
+        fromService:
+          type: web
+          name: medicare-backend
+          envVarKey: RENDER_EXTERNAL_HOSTNAME
+    routes:
+      - type: rewrite
+        source: /*
+        destination: /index.html

@@ -27,6 +27,17 @@ docker compose up --build
 - API: `http://localhost:8080`
 - Swagger UI: `http://localhost:8080/swagger-ui.html`
 
+### Deploy on Render (Frontend + Backend + PostgreSQL)
+
+1. Push this repository to GitHub (includes `render.yaml`).
+2. In the [Render Dashboard](https://dashboard.render.com), click **New +** -> **Blueprint**.
+3. Connect the `MediCare` repository and click **Apply**.
+
+Render automatically provisions:
+- `medicare-db` (Managed PostgreSQL)
+- `medicare-backend` (Docker Web Service with `render` profile)
+- `medicare-frontend` (Static Site wired to the backend URL with SPA routing)
+
 ### Local Development
 
 **Backend (H2 in-memory profile)**
