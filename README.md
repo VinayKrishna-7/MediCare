@@ -2,9 +2,11 @@
 
 Hospital Appointment and Patient Management System built with Java 17, Spring Boot 3, Spring Security (JWT), Spring Data JPA, MySQL 8, and React.
 
-[Live Demo]((https://medicare-frontend-fptk.onrender.com))
+[Live Demo](https://medicare-frontend-fptk.onrender.com)
+
 
 > Note: The demo is hosted on Render's free tier. If the service has been idle, the server automatically sleeps to conserve resources—please allow 30–50 seconds for the initial wake-up on your first visit. Once loaded, all features run normally.
+
 ## Tech Stack
 
 - **Backend:** Java 17, Spring Boot 3, Spring Security (JWT), Spring Data JPA, Hibernate, MySQL 8, Swagger, JUnit 5, Mockito
